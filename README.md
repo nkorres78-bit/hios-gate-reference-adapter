@@ -5,7 +5,7 @@ A lightweight, open-source reference adapter and OpenAPI contract for integratin
 > **Architecture & IP Boundary:**
 > This repository contains **only** the open client adapter, OpenAPI specification, and n8n template (MIT-licensed).
 > The underlying **HI-OS Process Evidence & PostgreSQL v3 Admission Core** (transactional policy-epoch locking, durable SQL replay accounting, least-privilege DB fencing, and owner-triggered reconciliation) is **closed-source / proprietary**.
-> The public test sandbox runs an **ephemeral in-memory Ed25519 evaluation instance** (`No Production SLA`, rate-limited to 30 requests/hour per IP) so any developer can verify the wire contract in 2 minutes.
+> The public test sandbox runs an **ephemeral in-memory Ed25519 evaluation instance** (`No Production SLA`, rate-limited to 120 requests/hour per IP) so any developer can verify the wire contract in 2 minutes.
 
 ---
 

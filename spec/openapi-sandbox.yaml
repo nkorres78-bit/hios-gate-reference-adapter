@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: >
     Wire contract for the ephemeral public HI-OS Process Gate Test Sandbox.
-    Testing Sandbox Only — No Production SLA. Rate limited to 30 requests/hour per IP.
+    Testing Sandbox Only — No Production SLA. Rate limited to 120 requests/hour per IP.
 servers:
   - url: https://the-able-way.replit.app/api/sandbox/gate
     description: Public Test Sandbox (after Replit Publish)
