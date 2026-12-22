@@ -1,0 +1,43 @@
+name: Request 30-Day B2B Staging Pilot
+description: Request a dedicated policy epoch and custom payload workflow in a private staging environment.
+title: "[Pilot Request] "
+labels: ["pilot-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request a bounded **30-day staging pilot** for the closed **HI-OS Process Evidence & PostgreSQL v3 Admission Core**.
+  - type: input
+    id: org
+    attributes:
+      label: Organization / Team & Role
+      placeholder: "e.g., Operations Lead at Acme Commerce"
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow_type
+    attributes:
+      label: Target Workflow to Gate
+      options:
+        - ERP / WooCommerce CSV Bulk Import
+        - n8n / Make Automation Workflow
+        - AI Agent Tool Call / Destructive Action
+        - Financial / SEPA Payment Batch
+        - Other Custom Payload
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Short Use-Case Description
+      description: What critical action must fail-closed (HOLD) unless explicitly approved and untampered?
+      placeholder: "Describe the artifact/command, approval step, and downstream system..."
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Preferred Contact (Email or LinkedIn)
+      placeholder: "name@company.com"
+    validations:
+      required: true
