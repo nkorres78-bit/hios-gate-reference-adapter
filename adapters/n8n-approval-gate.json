@@ -54,6 +54,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -76,11 +77,12 @@
           "conditions": [
             {
               "id": "advance-check",
-              "leftValue": "={{ $json.decision }}",
-              "rightValue": "ADVANCE",
+              "leftValue": "={{ $json.statusCode === 200 && $json.body?.decision === 'ADVANCE' }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "equals"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
