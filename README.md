@@ -2,6 +2,8 @@
 
 [![Live Sandbox Smoke Test](https://github.com/nkorres78-bit/hios-gate-reference-adapter/actions/workflows/main.yml/badge.svg)](https://github.com/nkorres78-bit/hios-gate-reference-adapter/actions/workflows/main.yml)
 
+[![HI-OS Process Gate — Live 3-Click Sandbox Demo](docs/hios-gate-preview.png)](https://the-able-way.replit.app/api/sandbox/gate/demo)
+
 A lightweight, open-source reference adapter and OpenAPI contract for integrating **fail-closed cryptographic approval gates** into CSV imports, n8n workflows, and AI-agent tool calls.
 
 > **Architecture & IP Boundary:**
