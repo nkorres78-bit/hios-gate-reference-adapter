@@ -1,0 +1,139 @@
+openapi: 3.1.0
+info:
+  title: HI-OS Process Gate — Public Test Sandbox API
+  version: 1.0.0
+  description: >
+    Wire contract for the ephemeral public HI-OS Process Gate Test Sandbox.
+    Testing Sandbox Only — No Production SLA. Rate limited to 30 requests/hour per IP.
+servers:
+  - url: https://the-able-way.replit.app/api/sandbox/gate
+    description: Public Test Sandbox (after Replit Publish)
+  - url: http://127.0.0.1:8080/api/sandbox/gate
+    description: Local Development Server
+paths:
+  /info:
+    get:
+      summary: Sandbox metadata, active policy epoch, and ephemeral Ed25519 public key
+      responses:
+        "200":
+          description: Sandbox metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, runtime_mode, process_id, policy_epoch, replay_policy, public_key_pem]
+                properties:
+                  service: { type: string }
+                  notice: { type: string }
+                  runtime_mode: { type: string, enum: [ephemeral_in_memory_sandbox] }
+                  process_id: { type: string }
+                  policy_epoch: { type: string }
+                  replay_policy: { type: string, enum: [ONCE_PER_PROCESS] }
+                  rate_limit_per_hour: { type: integer }
+                  public_key_pem: { type: string }
+  /issue:
+    post:
+      summary: Issue an ephemeral Ed25519-signed test credential bound to exact UTF-8 payload bytes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payload]
+              properties:
+                payload:
+                  type: string
+                  maxLength: 65536
+      responses:
+        "200":
+          description: Signed test credential
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [process_id, policy_epoch, payload_sha256, credential_sha256, credential, expires_at]
+                properties:
+                  process_id: { type: string }
+                  policy_epoch: { type: string }
+                  payload_sha256: { type: string }
+                  credential_sha256: { type: string }
+                  credential: { type: string }
+                  expires_at: { type: string, format: date-time }
+        "400":
+          description: Missing or oversized payload
+        "429":
+          description: Sandbox rate limit exceeded
+  /advance:
+    post:
+      summary: Evaluate fail-closed admission gate (Ed25519 + SHA-256 binding + ONCE_PER_PROCESS anti-replay)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential, payload]
+              properties:
+                credential: { type: string }
+                payload: { type: string }
+                request_id: { type: string, maxLength: 64 }
+      responses:
+        "200":
+          description: Admitted (ADVANCE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GateDecision"
+        "409":
+          description: Blocked fail-closed (HOLD — signature invalid, tamper detected, or replay blocked)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GateDecision"
+        "429":
+          description: Sandbox rate limit exceeded
+  /ledger:
+    get:
+      summary: Inspect latest append-only hash-chained sandbox ledger entries
+      responses:
+        "200":
+          description: Ledger entries (newest first)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [process_id, policy_epoch, total_entries, entries]
+                properties:
+                  process_id: { type: string }
+                  policy_epoch: { type: string }
+                  total_entries: { type: integer }
+                  entries:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/LedgerEntry"
+components:
+  schemas:
+    GateDecision:
+      type: object
+      required: [decision, reason, ledger_entry]
+      properties:
+        decision: { type: string, enum: [ADVANCE, HOLD] }
+        reason: { type: string }
+        ledger_entry:
+          $ref: "#/components/schemas/LedgerEntry"
+    LedgerEntry:
+      type: object
+      required: [seq, timestamp_utc, process_id, policy_epoch, request_id, credential_sha256, payload_sha256, decision, reason, prev_hash, entry_hash]
+      properties:
+        seq: { type: integer }
+        timestamp_utc: { type: string, format: date-time }
+        process_id: { type: string }
+        policy_epoch: { type: string }
+        request_id: { type: string }
+        credential_sha256: { type: string }
+        payload_sha256: { type: string }
+        decision: { type: string, enum: [ADVANCE, HOLD] }
+        reason: { type: string }
+        prev_hash: { type: string }
+        entry_hash: { type: string }
