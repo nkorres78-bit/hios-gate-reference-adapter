@@ -1,0 +1,26 @@
+name: Live Sandbox Smoke Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+jobs:
+  smoke-test:
+    name: Verify Public Sandbox (5-Step Gate Check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run 5-step Reference Adapter against Live Public Sandbox
+        env:
+          HIOS_SANDBOX_URL: https://the-able-way.replit.app/api/sandbox/gate
+        run: node adapters/node-csv-gate.mjs
