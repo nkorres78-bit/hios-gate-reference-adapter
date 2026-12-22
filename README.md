@@ -26,7 +26,7 @@ A lightweight, open-source reference adapter and OpenAPI contract for integratin
 
 ### Option A: Browser 3-Click Demo (No Terminal Needed)
 Open the live interactive sandbox demo in your browser:
-`https://the-able-way.replit.app/api/sandbox/gate/demo`
+**[Open Live 3-Click Sandbox Demo →](https://the-able-way.replit.app/api/sandbox/gate/demo)** (https://the-able-way.replit.app/api/sandbox/gate/demo)
 
 ### Option B: Run the Reference Adapter via CLI
 ```bash
@@ -61,5 +61,5 @@ The ledger check compares adjacent `prev_hash` and `entry_hash` values in the re
 ## Next Steps (Three Clear Paths)
 
 1. **Free Evaluation & Feedback:** Run the sandbox and open a GitHub Issue with your use case (AI agent approvals, ERP/WooCommerce CSV imports, n8n workflows) or integration questions.
-2. **30-Day Staging Pilot:** Want to test a dedicated policy and custom payload workflow in a staging environment? Open an issue or contact via the website (`https://the-able-way.replit.app/the-able-way/`).
+2. **30-Day Staging Pilot:** Want to test a dedicated policy and custom payload workflow in a staging environment? Open an issue or contact via the website ([the-able-way.replit.app/the-able-way](https://the-able-way.replit.app/the-able-way/)).
 3. **Production Licensing / Partner Deployment:** The closed PostgreSQL v3 Admission Core (122/122 live PostgreSQL 16.10 receiver tests, audit-ready package scoped with independent security auditors) is available for commercial licensing and partner-operated deployments.
