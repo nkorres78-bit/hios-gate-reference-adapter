@@ -7,7 +7,7 @@
  *  2. 1-byte tamper rejection with the SAME valid credential (409 HOLD)
  *  3. Exact approved payload admission (200 ADVANCE)
  *  4. Replay rejection on 2nd submission (409 HOLD, ONCE_PER_PROCESS)
- *  5. Hash-chain integrity verification on the append-only sandbox ledger
+ *  5. Linkage verification for the returned sandbox ledger entries
  */
 
 import assert from "node:assert/strict";
@@ -82,7 +82,7 @@ async function run() {
   assert.equal(replay.data.reason, "replay_blocked_once_per_process");
   console.log(`4. REPLAY BLOCK | HTTP ${replay.status} ${replay.data.decision} (${replay.data.reason})`);
 
-  // 5. Verify append-only ledger hash chain
+  // 5. Verify links between returned ledger entries
   const ledgerRes = await fetch(`${BASE_URL}/ledger`);
   assert.equal(ledgerRes.status, 200);
   const ledger = await ledgerRes.json();
@@ -95,7 +95,7 @@ async function run() {
       `Broken hash chain at seq ${chronological[i].seq}`,
     );
   }
-  console.log(`5. LEDGER OK    | ${chronological.length} checked entries | hash_chain_valid=true`);
+  console.log(`5. LEDGER OK    | ${chronological.length} checked entries | ledger_links_valid=true`);
   console.log("\nALL 5 REFERENCE ADAPTER CHECKS PASSED.");
 }
 

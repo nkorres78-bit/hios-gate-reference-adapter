@@ -7,7 +7,7 @@ info:
     Testing Sandbox Only — No Production SLA. Rate limited to 120 requests/hour per IP.
 servers:
   - url: https://the-able-way.replit.app/api/sandbox/gate
-    description: Public Test Sandbox (after Replit Publish)
+    description: Public Test Sandbox
   - url: http://127.0.0.1:8080/api/sandbox/gate
     description: Local Development Server
 paths:
