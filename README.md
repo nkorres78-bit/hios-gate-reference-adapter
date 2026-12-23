@@ -35,7 +35,7 @@ Open the live interactive sandbox demo in your browser:
 node adapters/node-csv-gate.mjs
 ```
 
-To point at a local or custom staging endpoint:
+To point at your dedicated staging pilot endpoint (or a local mock implementing `spec/openapi-sandbox.yaml` — this repo contains the client adapter and contract only):
 ```bash
 HIOS_SANDBOX_URL="http://127.0.0.1:8080/api/sandbox/gate" node adapters/node-csv-gate.mjs
 ```
@@ -43,7 +43,7 @@ HIOS_SANDBOX_URL="http://127.0.0.1:8080/api/sandbox/gate" node adapters/node-csv
 ### Option C: Import the n8n Approval Gate Workflow
 1. Open n8n → **Workflows** → **Import from File**.
 2. Select `adapters/n8n-approval-gate.json`.
-3. Click **Test Workflow** to see `Issue Credential` → `Gate Advance` → `IF HTTP 200 and decision == ADVANCE` branching live. Other HTTP responses go to the blocked branch; connection errors stop the workflow.
+3. Click **Test Workflow** to see `Issue Credential` → `Gate Advance` → `IF HTTP 200 and decision == ADVANCE` branching live. Non-200 responses route to the blocked branch; connection errors halt execution (fail-closed by design — attach an n8n Error Workflow for alerting).
 
 ---
 
@@ -54,6 +54,7 @@ HIOS_SANDBOX_URL="http://127.0.0.1:8080/api/sandbox/gate" node adapters/node-csv
 | `spec/openapi-sandbox.yaml` | OpenAPI 3.1 contract for `/info`, `/issue`, `/advance`, and `/ledger`. |
 | `adapters/node-csv-gate.mjs` | Zero-dependency Node.js 20+ client checking issuance, tampering, admission, replay, and links between returned ledger entries. |
 | `adapters/n8n-approval-gate.json` | Ready-to-import n8n workflow template for fail-closed automation gating. |
+| `docs/30-DAY-STAGING-PILOT.md` | Concise CTO brief covering data boundary, deployment/key ownership, rollback, and PostgreSQL v3 acceptance criteria. |
 | `LICENSE` | MIT License (applies strictly to this reference adapter repository). |
 
 The client smoke check verifies `prev_hash` → `entry_hash` continuity across the returned ledger entries; full cryptographic recomputation and durable PostgreSQL v3 persistence are provided by the commercial Admission Core.
@@ -63,5 +64,5 @@ The client smoke check verifies `prev_hash` → `entry_hash` continuity across t
 ## Next Steps (Three Clear Paths)
 
 1. **Free Evaluation & Feedback:** Run the sandbox and open a GitHub Issue with your use case (AI agent approvals, ERP/WooCommerce CSV imports, n8n workflows) or integration questions.
-2. **30-Day Staging Pilot:** Want to test a dedicated policy and custom payload workflow in a staging environment? Open an issue or contact via the website ([the-able-way.replit.app/the-able-way](https://the-able-way.replit.app/the-able-way/)).
+2. **30-Day Staging Pilot:** Review the [30-Day Staging Pilot Brief](docs/30-DAY-STAGING-PILOT.md) (data boundary, deployment/key ownership, rollback, and acceptance criteria), then [open a Pilot Request Issue](https://github.com/nkorres78-bit/hios-gate-reference-adapter/issues/new?template=b2b-pilot-request.yml) or contact via [the-able-way.replit.app/the-able-way](https://the-able-way.replit.app/the-able-way/#enterprise-dpip).
 3. **Production Licensing / Partner Deployment:** The closed PostgreSQL v3 Admission Core (122/122 live PostgreSQL 16.10 receiver tests, audit-ready package scoped with independent security auditors) is available for commercial licensing and partner-operated deployments.
