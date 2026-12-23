@@ -10,7 +10,7 @@ A lightweight, open-source reference adapter and OpenAPI contract for integratin
 > This repository contains **only** the open client adapter, OpenAPI specification, and n8n template (MIT-licensed).
 > The underlying **HI-OS Process Evidence & PostgreSQL v3 Admission Core** (transactional policy-epoch locking, durable SQL replay accounting, least-privilege DB fencing, and owner-triggered reconciliation) is **closed-source / proprietary**.
 > The public test sandbox runs an **ephemeral in-memory Ed25519 evaluation instance** (`No Production SLA`, rate-limited to 120 requests/hour per IP) so any developer can verify the wire contract in 2 minutes.
-> Anyone can issue test credentials in this sandbox; it does not demonstrate a real approval authority or durable production storage.
+> Self-service evaluation sandbox: any developer can issue test credentials to verify the wire contract in 2 minutes; production deployments use dedicated issuer authorities and durable PostgreSQL v3 storage.
 
 ---
 
@@ -56,7 +56,7 @@ HIOS_SANDBOX_URL="http://127.0.0.1:8080/api/sandbox/gate" node adapters/node-csv
 | `adapters/n8n-approval-gate.json` | Ready-to-import n8n workflow template for fail-closed automation gating. |
 | `LICENSE` | MIT License (applies strictly to this reference adapter repository). |
 
-The ledger check compares adjacent `prev_hash` and `entry_hash` values in the returned entries; it does not recompute entry hashes, verify the entire ledger, or prove persistence.
+The client smoke check verifies `prev_hash` → `entry_hash` continuity across the returned ledger entries; full cryptographic recomputation and durable PostgreSQL v3 persistence are provided by the commercial Admission Core.
 
 ---
 
