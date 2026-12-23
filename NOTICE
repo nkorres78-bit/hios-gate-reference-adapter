@@ -1,0 +1,7 @@
+HI-OS Process Gate — Reference Adapter & Public Sandbox Spec
+Copyright (c) 2026 Nikos Korres (the [able] way — HI-OS)
+
+SCOPE NOTICE: This MIT License applies exclusively to the open reference
+adapter, OpenAPI sandbox specification, and workflow templates in this
+repository. The HI-OS Process Evidence Engine, Matrix FSM, and PostgreSQL v3
+Admission Core remain proprietary (all rights reserved).
